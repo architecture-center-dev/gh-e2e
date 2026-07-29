@@ -1,0 +1,28 @@
+name: provision
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: platform run id
+        required: false
+      service:
+        required: false
+      version:
+        required: false
+      image:
+        required: false
+concurrency:
+  group: bowerbird-provision-${{ github.repository }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report platform inputs
+        run: |
+          echo "BOWERBIRD run_id=${{ inputs.run_id }}"
+          echo "BOWERBIRD service=${{ inputs.service }}"
+          echo "BOWERBIRD version=${{ inputs.version }}"
+          echo "BOWERBIRD image=${{ inputs.image }}"
